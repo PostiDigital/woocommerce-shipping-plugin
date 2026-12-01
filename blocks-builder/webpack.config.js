@@ -19,6 +19,7 @@ module.exports = {
         'pickup-point-selection/cart/front': path.resolve(process.cwd(), 'src', 'pickup-point-selection', 'cart', 'front-index.js'),
     },
     output: {
+        ...defaultConfig.output,
         path: path.resolve(process.cwd(), '../assets/blocks'),
     },
     module: {
