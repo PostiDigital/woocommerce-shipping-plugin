@@ -51,6 +51,11 @@ Yes! If you encounter any issues related to this plugin, please report at [Posti
 4. Settings screen in admin
 
 == Changelog ==
+= 3.11.2 =
+* Bug fix for other pickup search
+* Bug fix for merchant name encoding
+* Core-class refactored away
+
 = 3.11.1 =
 * Bug fix for local pickup
 * Bug fix for too long product list in shipment creation

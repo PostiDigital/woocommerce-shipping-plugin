@@ -206,7 +206,12 @@ export const Block = ({ checkoutExtensionData, extension }) => {
             showWarning('Failed to update pickup points by custom address:', 'Method data is empty');
             return;
         }
+        let cancelled = false;
+        
         getCustomPickupPoints(currentData.method.service, currentData.custom_address).then(response => {
+            if ( cancelled ) {
+                return;
+            }
             let pickup_points_list = [];
             if ( ! response.success ) {
                 showWarning('Failed to get pickup points by custom address:', response.data);
@@ -222,9 +227,14 @@ export const Block = ({ checkoutExtensionData, extension }) => {
                 }
             });
         });
+
+        return () => {
+            cancelled = true;
+        };
     }, [
         currentData.data_loaded,
-        currentData.update_list
+        currentData.update_list,
+        currentData.custom_address
     ]);
 
     /* Execute pickup points list update when custom pickup address field value is no more changing */
