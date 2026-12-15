@@ -1,7 +1,9 @@
+/.git
 /.github
 /.gitignore
 /.gitattributes
 /.travis.yml
+/.wordpress-org
 /phpcs.xml
 /phpunit.xml.dist
 /README.md
