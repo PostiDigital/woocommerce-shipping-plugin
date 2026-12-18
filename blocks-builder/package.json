@@ -1,6 +1,6 @@
 {
     "name": "wc-pakettikauppa",
-    "version": "1.0.4",
+    "version": "1.1.0",
     "description": "Extending the functionality of the Pakettikauppa plugin to work with Woocommerce blocks",
     "main": "index.js",
     "scripts": {

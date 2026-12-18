@@ -110,6 +110,7 @@ if ( ! class_exists(__NAMESPACE__ . '\Wc_Blocks_Integration') ) {
         'methods' => $this->get_pakettikauppa_methods(),
         'allow_custom_address' => (isset($settings['show_pickup_point_override_query']) && $settings['show_pickup_point_override_query'] === 'yes'),
         'list_type' => (isset($settings['pickup_point_list_type'])) ? $settings['pickup_point_list_type'] : 'menu',
+        'nordic_swan_logo' => $this->shipment->get_nordic_swan_logo_url(),
         'txt' => array(
           'block_options' => __('Block options', 'woo-pakettikauppa'),
           'pickup_block_title' => __('Pickup point', 'woo-pakettikauppa'),
@@ -125,7 +126,8 @@ if ( ! class_exists(__NAMESPACE__ . '\Wc_Blocks_Integration') ) {
           'custom_pickup_help' => __('After entering, please wait for a while for the results to be received', 'woo-pakettikauppa'),
           'custom_pickup_error_too_short' => __('The value is too short', 'woo-pakettikauppa'),
           'custom_pickup_error_bad_char' => __('Invalid character entered', 'woo-pakettikauppa'),
-          'custom_pickup_address' => __('The selection of pickup points has been changed based on the address %s', 'woo-pakettikauppa')
+          'custom_pickup_address' => __('The selection of pickup points has been changed based on the address %s', 'woo-pakettikauppa'),
+          'nordic_swan_alt' => __('Nordic Swan Ecolabelled delivery in Finland', 'woo-pakettikauppa'),
         ),
       );
     }
@@ -172,6 +174,7 @@ if ( ! class_exists(__NAMESPACE__ . '\Wc_Blocks_Integration') ) {
           'service' => $method_params['service'],
           'have_pickups' => $have_pickup_points,
           'pickup_required' => ($have_pickup_points && ! $this->shipment->is_optional_pickup_point_service($method_params['service'])),
+          'show_nordic_swan' => ($have_pickup_points && $this->shipment->is_nordic_swan_enabled($method_instance_id)),
         );
         $found_methods[] = $method_instance_id;
       }

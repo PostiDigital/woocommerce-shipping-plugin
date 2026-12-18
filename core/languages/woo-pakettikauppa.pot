@@ -728,6 +728,10 @@ msgstr ""
 msgid "No shipping method configured! Configure shipping method from settings."
 msgstr ""
 
+#: ../../../../modules/wordpress/posti-shipping/core/frontend/trait-checkout.php ../../../../modules/wordpress/posti-shipping/core/class-wc-blocks-integration.php
+msgid "Nordic Swan Ecolabelled delivery in Finland"
+msgstr ""
+
 #: ../../../../modules/wordpress/posti-shipping/core/class-check-tool.php:197
 #: ../../../../modules/wordpress/posti-shipping/core/class-check-tool.php:227
 msgid "Not found"
@@ -1210,6 +1214,10 @@ msgstr ""
 
 #: ../../../../modules/wordpress/posti-shipping/core/class-text.php:283
 msgid "Shipping settings"
+msgstr ""
+
+#: ../../../../modules/wordpress/posti-shipping/core/shipping-method/trait-pickup-points.php
+msgid "Show Nordic Swan ecolabel for pickup points"
 msgstr ""
 
 #: ../../../../modules/wordpress/posti-shipping/core/class-text.php:528

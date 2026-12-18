@@ -17,5 +17,6 @@ export const txt_i18n = {
     custom_pickup_help: __('After entering, please wait for a while for the results to be received', 'woo-pakettikauppa'),
     custom_pickup_error_too_short: __('The value is too short', 'woo-pakettikauppa'),
     custom_pickup_error_bad_char: __('Invalid character entered', 'woo-pakettikauppa'),
-    custom_pickup_address: __('The selection of pickup points has been changed based on the address %s', 'woo-pakettikauppa')
+    custom_pickup_address: __('The selection of pickup points has been changed based on the address %s', 'woo-pakettikauppa'),
+    nordic_swan_alt: __('Nordic Swan Ecolabelled delivery in Finland', 'woo-pakettikauppa')
 };

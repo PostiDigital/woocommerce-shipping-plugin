@@ -239,6 +239,56 @@ trait Shipment_Pickup_Points_Trait {
   }
 
   /**
+   * Service code of Postal Parcel, the only service that may show the Nordic Swan ecolabel
+   */
+  public static $nordic_swan_service = '2103';
+
+  /**
+   * Check if the Nordic Swan ecolabel should be shown for the pickup points of a shipping method instance.
+   * The label is shown when the instance is mapped to the Postal Parcel service with pickup points enabled,
+   * and the "Show Nordic Swan ecolabel for pickup points" setting is on (it is on by default).
+   *
+   * @param int|string $instance_id WooCommerce shipping method instance ID
+   *
+   * @return bool
+   */
+  public function is_nordic_swan_enabled( $instance_id ) {
+    $settings = $this->get_settings();
+    $pickup_points = json_decode(isset($settings['pickup_points']) ? $settings['pickup_points'] : '[]', true);
+    $service_id = self::$nordic_swan_service;
+
+    if ( empty($pickup_points[ $instance_id ]['service']) || strval($pickup_points[ $instance_id ]['service']) !== $service_id ) {
+      return false;
+    }
+
+    $service_params = isset($pickup_points[ $instance_id ][ $service_id ]) ? $pickup_points[ $instance_id ][ $service_id ] : array();
+
+    if ( isset($service_params['pickuppoints']) && $service_params['pickuppoints'] !== 'yes' ) {
+      return false;
+    }
+
+    return ! (isset($service_params['nordic_swan']) && $service_params['nordic_swan'] !== 'yes');
+  }
+
+  /**
+   * The Nordic Swan ecolabel is shown only for receivers in Finland (Åland excluded)
+   *
+   * @param string $country Receiver country code
+   *
+   * @return bool
+   */
+  public function is_nordic_swan_country( $country ) {
+    return strtoupper((string) $country) === 'FI';
+  }
+
+  /**
+   * @return string URL of the Nordic Swan ecolabel logo
+   */
+  public function get_nordic_swan_logo_url() {
+    return $this->core->dir_url . 'assets/img/nordic-swan-ecolabel.svg';
+  }
+
+  /**
    * Check if service is one from services, for which by default do not load the selection of pickup point, but allow receiving pickup points when using custom search
    *
    * @param $service_id
