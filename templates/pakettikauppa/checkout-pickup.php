@@ -7,6 +7,7 @@
  *   (array) $error - Error message
  *   (array) $pickup - Pickup point field
  *   (array) $custom - Custom pickup point address field
+ *   (array) $nordic_swan - Nordic Swan ecolabel logo (show, logo, alt)
  ***************************************************************/
 ?>
 
@@ -21,6 +22,11 @@
     <?php if ( $pickup['show'] ) : ?>
       <span><?php esc_html_e('Choose one of pickup points close to the address you entered:', 'woo-pakettikauppa'); ?></span>
       <?php woocommerce_form_field($pickup['field']['name'], $pickup['field']['data'], $pickup['field']['value']); ?>
+      <?php if ( ! empty($nordic_swan['show']) ) : ?>
+        <span class="pakettikauppa-nordic-swan">
+          <img src="<?php echo esc_url($nordic_swan['logo']); ?>" alt="<?php echo esc_attr($nordic_swan['alt']); ?>" />
+        </span>
+      <?php endif; ?>
     <?php endif; ?>
   </td>
 </tr>

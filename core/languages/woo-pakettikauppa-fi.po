@@ -748,6 +748,10 @@ msgstr "Oletushinta toimitusluokalle (ALV sisältyy hintaan)"
 msgid "No shipping method configured! Configure shipping method from settings."
 msgstr "Ei asetettua toimitustapaa! Aseta toimitustapa asetuksista."
 
+#: ../../../../modules/wordpress/posti-shipping/core/frontend/trait-checkout.php ../../../../modules/wordpress/posti-shipping/core/class-wc-blocks-integration.php
+msgid "Nordic Swan Ecolabelled delivery in Finland"
+msgstr "Joutsenmerkitty toimitus Suomessa"
+
 #: ../../../../modules/wordpress/posti-shipping/core/class-check-tool.php:197
 #: ../../../../modules/wordpress/posti-shipping/core/class-check-tool.php:227
 msgid "Not found"
@@ -1249,6 +1253,10 @@ msgstr "Toimitustapojen määritykset"
 #: ../../../../modules/wordpress/posti-shipping/core/class-text.php:283
 msgid "Shipping settings"
 msgstr "Toimitustapojen asetukset"
+
+#: ../../../../modules/wordpress/posti-shipping/core/shipping-method/trait-pickup-points.php
+msgid "Show Nordic Swan ecolabel for pickup points"
+msgstr "Näytä Joutsenmerkki noutopisteille"
 
 #: ../../../../modules/wordpress/posti-shipping/core/class-text.php:528
 msgid "Show pickup point override in checkout"

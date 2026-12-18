@@ -203,6 +203,30 @@ trait Frontend_Checkout_Trait {
     return $shipping_method_providers;
   }
 
+  /**
+   * Get the instance ID of the first chosen shipping method that has a shipping rate
+   *
+   * @return string|null
+   */
+  private function get_chosen_shipping_instance_id() {
+    $chosen_shipping_methods = WC()->session->get('chosen_shipping_methods');
+
+    if ( empty($chosen_shipping_methods) ) {
+      return null;
+    }
+
+    foreach ( $chosen_shipping_methods as $chosen_shipping_id ) {
+      foreach ( WC()->shipping()->get_packages() as $package ) {
+        if ( isset($package['rates'][$chosen_shipping_id]) ) {
+          $instance_id = $package['rates'][$chosen_shipping_id]->get_instance_id();
+          return empty($instance_id) ? null : strval($instance_id);
+        }
+      }
+    }
+
+    return null;
+  }
+
   /*
   * Customize the layout of the checkout screen so that there is a section
   * where the pickup point can be defined. Don't use the woocommerce_checkout_fields
@@ -220,6 +244,7 @@ trait Frontend_Checkout_Trait {
     $custom_field = null;
     $custom_field_title = '';
     $custom_field_desc = '';
+    $show_nordic_swan = false;
 
     $shipping_method_providers = $this->shipping_needs_pickup_points();
 
@@ -364,6 +389,11 @@ trait Frontend_Checkout_Trait {
         );
       }
 
+      if ( $select_field && $this->shipment->is_nordic_swan_country($shipping_country) ) {
+        $instance_id = $this->get_chosen_shipping_instance_id();
+        $show_nordic_swan = ($instance_id !== null && $this->shipment->is_nordic_swan_enabled($instance_id));
+      }
+
       // Moved this section below select, issue #163
       $show_pickup_point_override_query = $this->core->shipping_method_instance->get_option('show_pickup_point_override_query');
 
@@ -400,6 +430,11 @@ trait Frontend_Checkout_Trait {
         'pickup' => array(
           'show' => ($select_field) ? true : false,
           'field' => $select_field,
+        ),
+        'nordic_swan' => array(
+          'show' => $show_nordic_swan,
+          'logo' => $this->shipment->get_nordic_swan_logo_url(),
+          'alt' => __('Nordic Swan Ecolabelled delivery in Finland', 'woo-pakettikauppa'),
         ),
         'custom' => array(
           'show' => ($custom_field) ? true : false,

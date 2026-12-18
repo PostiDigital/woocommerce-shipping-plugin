@@ -404,6 +404,11 @@ export const Block = ({ checkoutExtensionData, extension }) => {
                             })}
                         />
                     )}
+                    {(currentData.method?.show_nordic_swan && currentData.destination?.country === 'FI' && getPluginStaticData().nordic_swan_logo) ? (
+                        <span className="pakettikauppa-nordic-swan">
+                            <img src={getPluginStaticData().nordic_swan_logo} alt={txt.nordic_swan_alt} />
+                        </span>
+                    ) : null}
                 </>
             )}
             {(validationError?.hidden || currentData.pickup_points.selected !== '') ? null : (

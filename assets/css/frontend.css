@@ -30,6 +30,23 @@
   outline: none;
 }
 
+/* The logo has black text, so keep a white background also in dark themes */
+.pakettikauppa-nordic-swan {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 4px 6px;
+  background-color: #fff;
+  border-radius: 3px;
+  line-height: 0;
+}
+
+.pakettikauppa-nordic-swan img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 18px;
+}
+
 .woocommerce-checkout .woocommerce-invalid select {
   border: 2px solid #cd2653;
 }

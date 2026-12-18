@@ -170,6 +170,10 @@ trait Shipping_Method_Pickup_Points_Trait {
                       <div id="service-<?php echo esc_attr($method_id); ?>-<?php echo esc_attr($service_id); ?>-pickuppoints" class="pk-services-<?php echo esc_attr($method_id); ?> pk-service-options" style="display: none;">
                         <input type="hidden" name="<?php echo esc_html($field_key) . '[' . esc_attr($method_id) . '][' . esc_attr($service_id) . '][pickuppoints]'; ?>" value="no">
                         <p><label><input type="checkbox" name="<?php echo esc_html($field_key) . '[' . esc_attr($method_id) . '][' . esc_attr($service_id) . '][pickuppoints]'; ?>" value="yes" <?php echo ((! empty($values[ $method_id ][ $service_id ]['pickuppoints']) && $values[ $method_id ][ $service_id ]['pickuppoints'] === 'yes') || empty($values[ $method_id ][ $service_id ]['pickuppoints'])) ? 'checked' : ''; ?>><?php echo esc_html__('Pickup points', 'woo-pakettikauppa'); ?></label></p>
+                        <?php if ( strval($service_id) === Shipment::$nordic_swan_service ) : ?>
+                          <input type="hidden" name="<?php echo esc_html($field_key) . '[' . esc_attr($method_id) . '][' . esc_attr($service_id) . '][nordic_swan]'; ?>" value="no">
+                          <p><label><input type="checkbox" name="<?php echo esc_html($field_key) . '[' . esc_attr($method_id) . '][' . esc_attr($service_id) . '][nordic_swan]'; ?>" value="yes" <?php echo (empty($values[ $method_id ][ $service_id ]['nordic_swan']) || $values[ $method_id ][ $service_id ]['nordic_swan'] === 'yes') ? 'checked' : ''; ?>><?php echo esc_html__('Show Nordic Swan ecolabel for pickup points', 'woo-pakettikauppa'); ?></label></p>
+                        <?php endif; ?>
                       </div>
                     <?php endif; ?>
                   <?php endforeach; ?>
